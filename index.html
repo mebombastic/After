@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>after. — Digital studio</title>
+  <meta name="description" content="after. is a digital studio building websites, 3D and motion. There's before. And then there's after.">
+  <meta name="theme-color" content="#ECECEC">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="after. — Digital studio">
+  <meta property="og:description" content="There's before. And then there's after. Websites, 3D and motion.">
+  <meta property="og:image" content="assets/og.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-tight-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div class="loader" aria-hidden="true">
+    <span class="loader-logo">after<i></i></span>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <a href="#top" class="brand" aria-label="after. — home">
+      <svg class="logo" viewBox="32 32 1032 318" aria-hidden="true"><use href="#logo-letters"/><use href="#logo-dot"/></svg>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="pill">Start a project</a>
+  </header>
+
+  <!-- Fixed layers: giant words behind the 3D scene -->
+  <div class="giant" aria-hidden="true">
+    <div class="giant-word" data-for="manifesto">
+      <svg class="logo" viewBox="32 32 1032 318"><use href="#logo-letters"/><use href="#logo-dot"/></svg>
+    </div>
+    <div class="giant-word" data-for="piacere">piacere</div>
+    <div class="giant-word" data-for="dbfit">FitLife</div>
+    <div class="giant-word" data-for="santos">Santos</div>
+  </div>
+  <canvas class="stage" aria-hidden="true"></canvas>
+
+  <main>
+
+    <!-- 0 · Hero -->
+    <section id="top" class="scene scene-hero" data-scene="hero"
+      data-bg="#ECECEC" data-ink="#161616">
+      <div class="pin">
+        <p class="eyebrow hero-top">Digital studio <span>·</span> websites, 3D &amp; motion</p>
+        <div class="hero-bottom">
+          <h1 class="hero-title">There's before.<br><em>And then there's after.</em></h1>
+          <p class="scroll-cue"><span>Scroll</span><i></i></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1 · Manifesto -->
+    <section class="scene scene-manifesto" data-scene="manifesto"
+      data-bg="#ECECEC" data-ink="#161616">
+      <div class="pin">
+        <div class="manifesto-copy">
+          <p class="eyebrow">The studio</p>
+          <p class="lead">We design and build websites people remember — 3D, motion and real craft, from the first sketch to launch day.</p>
+        </div>
+        <ul class="stats">
+          <li><b>3D</b><span>scroll scenes</span></li>
+          <li><b>100%</b><span>hand-coded</span></li>
+          <li><b>EN · SQ · SR · DE · BS</b><span>multilingual builds</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2 · Work: Piacere -->
+    <section id="work" class="scene scene-project" data-scene="piacere"
+      data-bg="#EBDDD1" data-ink="#392A22">
+      <div class="pin">
+        <p class="eyebrow work-label">Selected work <span>01 / 03</span></p>
+        <figure class="shot" style="--tilt:-14deg">
+          <div class="shot-bar"><i></i><i></i><i></i><span>piaceresweets.shop</span></div>
+          <img src="assets/work/piacere-desk.jpg" alt="Piacere website home page" loading="lazy" width="2160" height="1350">
+        </figure>
+        <img class="mobile-fallback" src="assets/work/piacere-mob.jpg" alt="" loading="lazy">
+        <div class="project-info">
+          <p class="eyebrow">Pastry atelier · E-commerce</p>
+          <h2>Piacere</h2>
+          <p>Handmade mini sweets, baked in small batches. A soft, editorial shop with a rotating daily menu and ordering — in English, Albanian and Serbian.</p>
+          <dl class="meta">
+            <div><dt>Role</dt><dd>Design &amp; development</dd></div>
+            <div><dt>Year</dt><dd>2026</dd></div>
+          </dl>
+          <a class="visit" href="https://piaceresweets.shop" target="_blank" rel="noopener">Visit piaceresweets.shop <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · Work: DB FitLife -->
+    <section class="scene scene-project" data-scene="dbfit"
+      data-bg="#0F382C" data-ink="#F0E8DB">
+      <div class="pin">
+        <p class="eyebrow work-label">Selected work <span>02 / 03</span></p>
+        <figure class="shot" style="--tilt:-14deg">
+          <div class="shot-bar"><i></i><i></i><i></i><span>dbfitlife.com</span></div>
+          <img src="assets/work/dbfit-desk.jpg" alt="DB FitLife website home page" loading="lazy" width="2160" height="1350">
+        </figure>
+        <img class="mobile-fallback" src="assets/work/dbfit-mob.jpg" alt="" loading="lazy">
+        <div class="project-info">
+          <p class="eyebrow">Online coaching · Web app</p>
+          <h2>DB FitLife</h2>
+          <p>Online fitness coaching with Dalila: personal training plans, calories and meals, products and weekly check-ins — with accounts, and in English, German and Serbian.</p>
+          <dl class="meta">
+            <div><dt>Role</dt><dd>Design &amp; development</dd></div>
+            <div><dt>Year</dt><dd>2026</dd></div>
+          </dl>
+          <a class="visit" href="https://dbfitlife.com" target="_blank" rel="noopener">Visit dbfitlife.com <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · Work: Santos -->
+    <section class="scene scene-project" data-scene="santos"
+      data-bg="#3A1514" data-ink="#F4ECE0">
+      <div class="pin">
+        <p class="eyebrow work-label">Selected work <span>03 / 03</span></p>
+        <figure class="shot" style="--tilt:-14deg">
+          <div class="shot-bar"><i></i><i></i><i></i><span>Restaurant Santos</span></div>
+          <img src="assets/work/santos-desk.jpg" alt="Restaurant Santos website home page" loading="lazy" width="2160" height="1350">
+        </figure>
+        <img class="mobile-fallback" src="assets/work/santos-mob.jpg" alt="" loading="lazy">
+        <div class="project-info">
+          <p class="eyebrow">Restaurant · Since 1985</p>
+          <h2>Santos</h2>
+          <p>A restaurant in Reçan, Prizren. A warm, multi-page site with the full menu, a 3D reviews carousel and table reservations — in Albanian, English and Bosnian.</p>
+          <dl class="meta">
+            <div><dt>Role</dt><dd>Design &amp; development</dd></div>
+            <div><dt>Year</dt><dd>2026</dd></div>
+          </dl>
+          <a class="visit" href="https://mebombastic.github.io/santos/" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · Services -->
+    <section id="services" class="scene scene-services" data-scene="services"
+      data-bg="#ECECEC" data-ink="#161616">
+      <div class="services-wrap">
+        <p class="eyebrow">What we do</p>
+        <h2 class="section-title">From blank page<br>to <em>after.</em></h2>
+        <ol class="services">
+          <li><span>01</span><div><h3>Design</h3><p>Art direction, layout and type — a site that looks like nobody else's.</p></div></li>
+          <li><span>02</span><div><h3>Development</h3><p>Fast, hand-coded sites that work on every phone and browser.</p></div></li>
+          <li><span>03</span><div><h3>3D &amp; motion</h3><p>Scroll scenes, floating objects and transitions that make people stop.</p></div></li>
+          <li><span>04</span><div><h3>E-commerce</h3><p>Menus, products and ordering that turn visitors into customers.</p></div></li>
+          <li><span>05</span><div><h3>Multilingual</h3><p>One site, every language your customers speak.</p></div></li>
+          <li><span>06</span><div><h3>Launch &amp; care</h3><p>Domain, hosting, updates — we stay after launch.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6 · Contact -->
+    <section id="contact" class="scene scene-contact" data-scene="contact"
+      data-bg="#161616" data-ink="#ECECEC">
+      <div class="contact-wrap">
+        <p class="eyebrow">Contact</p>
+        <h2 class="contact-title">Your <em>after.</em><br>starts here.</h2>
+        <p class="contact-lead">Tell us about your business and we'll come back within a day with ideas.</p>
+        <!-- EDIT: put the studio's real email address here (both the href and the text) -->
+        <a class="contact-mail" href="mailto:hello@after.studio">hello@after.studio <span aria-hidden="true">→</span></a>
+      </div>
+      <footer class="site-footer">
+        <p class="credit"><span>Website by</span>
+          <svg class="logo" viewBox="32 32 1032 318" aria-label="after."><use href="#logo-letters"/><use href="#logo-dot"/></svg>
+        </p>
+        <p>© 2026 after. studio</p>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Logo symbols (traced from the after. wordmark) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="logo-letters" transform="translate(0,380) scale(0.1,-0.1)"><path fill="currentColor" d="M3371 3444 c-177 -38 -301 -156 -346 -331 -11 -43 -15 -118 -15 -305 l0 -248 -280 0 -280 0 0 -225 0 -225 278 -2 277 -3 3 -862 2 -863 275 0 275 0 0 865 0 865 545 0 545 0 0 -639 c0 -707 2 -742 61 -851 63 -118 191 -207 329 -229 36 -6 210 -11 388 -11 l322 0 -2 228 -3 227 -241 5 c-194 4 -244 8 -259 20 -44 37 -45 49 -45 665 l0 585 300 0 300 0 0 225 0 225 -300 0 -300 0 0 340 0 340 -275 0 -275 0 0 -340 0 -340 -545 0 -545 0 0 183 c0 164 2 185 20 215 11 17 21 33 22 34 2 1 104 5 228 8 l225 5 3 228 2 227 -312 -1 c-228 0 -331 -4 -377 -15z M1158 2605 c-335 -55 -586 -244 -707 -534 -12 -29 -19 -57 -14 -61 4 -4 114 -42 243 -85 129 -43 240 -80 246 -82 5 -2 16 19 23 46 14 56 72 151 117 193 106 99 372 126 528 55 128 -59 179 -147 184 -319 l4 -118 -323 0 c-178 0 -366 -5 -417 -10 -463 -49 -721 -313 -699 -715 21 -378 304 -624 746 -651 325 -20 556 82 670 295 l33 62 41 -3 42 -3 7 -49 c9 -65 52 -132 111 -172 85 -59 126 -66 385 -72 l232 -4 0 231 0 231 -111 0 c-196 0 -183 -44 -190 610 -5 499 -6 529 -27 604 -78 282 -295 470 -625 542 -101 22 -386 28 -499 9z m620 -1405 c-15 -260 -222 -431 -523 -431 -156 0 -233 26 -302 105 -106 120 -76 297 61 368 79 41 127 46 455 47 l314 1 -5 -90z M6778 2605 c-520 -82 -847 -475 -875 -1053 -33 -697 338 -1162 975 -1224 376 -36 683 67 909 305 79 84 183 227 183 250 0 10 -403 228 -434 234 -6 2 -26 -24 -45 -56 -77 -136 -204 -229 -341 -250 -327 -53 -609 110 -675 390 -8 35 -15 74 -15 87 l0 22 795 0 795 0 0 123 c0 67 -5 165 -10 217 -71 668 -588 1059 -1262 955z m344 -476 c189 -40 332 -183 363 -367 l7 -42 -512 0 -513 0 7 43 c18 116 126 262 239 318 108 55 280 75 409 48z M9244 2555 c-129 -28 -227 -99 -276 -200 -20 -42 -25 -45 -60 -45 l-38 0 0 125 0 125 -270 0 -270 0 0 -1090 0 -1090 275 0 274 0 3 693 3 692 23 56 c41 103 133 185 258 231 51 18 86 22 262 26 l202 4 0 244 0 244 -162 -1 c-96 0 -188 -6 -224 -14z"/></g>
+      <g id="logo-dot" transform="translate(0,380) scale(0.1,-0.1)"><path fill="#E8590C" d="M10085 1146 c-261 -63 -392 -360 -270 -609 146 -298 623 -294 760 6 156 340 -130 691 -490 603z"/></g>
+    </defs>
+  </svg>
+
+  <script type="module" src="assets/main.js"></script>
+</body>
+</html>

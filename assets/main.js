@@ -4,6 +4,7 @@
    the giant word behind it and the floating shapes change with it. */
 
 import * as THREE from './vendor/three.module.min.js';
+import Lenis from './vendor/lenis.mjs';
 
 const root = document.documentElement;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -13,10 +14,18 @@ const giantWords = new Map([...document.querySelectorAll('.giant-word')].map(el 
 const themeMeta = document.querySelector('meta[name="theme-color"]');
 const PI = Math.PI;
 
+/* ---------- smooth scrolling (wheel/trackpad glide; touch stays native) ---------- */
+const lenis = reduceMotion ? null : new Lenis({
+  autoRaf: true,
+  anchors: true,       // nav links glide to their section
+  lerp: 0.075,         // lower = smoother, heavier glide
+  wheelMultiplier: 0.9,
+});
+
 /* ---------- helpers ---------- */
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
-const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * t * (t * (t * 6 - 15) + 10); };
 const hexToRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const mixHex = (a, b, t) => {
   const A = hexToRgb(a), B = hexToRgb(b);
@@ -37,7 +46,7 @@ function sceneProgress() {
     const end = Math.min(tops[k + 1], maxY);
     if (y < end) {
       const f = clamp((y - tops[k]) / (end - tops[k]));
-      const hold = scenes[k].classList.contains('scene-services') ? 0.15 : 0.5;
+      const hold = scenes[k].classList.contains('scene-services') ? 0.1 : 0.4;
       return k + smooth(hold, 1, f);
     }
   }
@@ -196,7 +205,7 @@ async function start3D() {
   }
   resize();
   addEventListener('resize', resize);
-  addEventListener('load', measure);
+  addEventListener('load', () => { measure(); lenis && lenis.resize(); });
 
   const P = { ...poses.hero };
   const tmp = {};
@@ -214,7 +223,7 @@ async function start3D() {
     const A = poses[keys[i]], B = poses[keys[Math.min(i + 1, keys.length - 1)]];
     for (const k in A) tmp[k] = lerp(A[k], B[k], f);
 
-    const ease = 1 - Math.exp(-dt * (reduceMotion ? 30 : 5.5));
+    const ease = 1 - Math.exp(-dt * (reduceMotion ? 30 : 3.4));
     for (const k in P) P[k] = lerp(P[k], tmp[k], ease);
 
     pointer.sx = lerp(pointer.sx, pointer.x, 1 - Math.exp(-dt * 4));
